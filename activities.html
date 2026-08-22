@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+
+{% block title %}Activities - GlobeTrotter{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <p class="eyebrow">
+                EXPLORE & PLAN
+            </p>
+
+            <h1>
+                Activities
+            </h1>
+
+            <p class="subtitle">
+                Add activities to your trips and keep track of
+                what you want to experience.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADD ACTIVITY -->
+
+    <div class="form-card">
+
+        <h2>
+            + Add Activity
+        </h2>
+
+        <form
+            method="POST"
+            action="{{ url_for('activities.add_activity') }}"
+        >
+
+            <label>
+                Select Trip
+            </label>
+
+            <select name="trip_id" required>
+
+                <option value="">
+                    Select a trip
+                </option>
+
+                {% for trip in trips %}
+
+                <option value="{{ trip['id'] }}">
+
+                    {{ trip['trip_name'] }}
+                    —
+                    {{ trip['destination'] }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <label>
+                Activity Name
+            </label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="e.g. Visit Eiffel Tower"
+                required
+            >
+
+
+            <label>
+                Category
+            </label>
+
+            <select name="category">
+
+                <option value="Sightseeing">
+                    🗼 Sightseeing
+                </option>
+
+                <option value="Food">
+                    🍴 Food
+                </option>
+
+                <option value="Adventure">
+                    🧗 Adventure
+                </option>
+
+                <option value="Shopping">
+                    🛍️ Shopping
+                </option>
+
+                <option value="Entertainment">
+                    🎭 Entertainment
+                </option>
+
+                <option value="Other">
+                    📌 Other
+                </option>
+
+            </select>
+
+
+            <div class="two-columns">
+
+                <div>
+
+                    <label>
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        name="activity_date"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        Estimated Cost
+                    </label>
+
+                    <input
+                        type="number"
+                        name="cost"
+                        min="0"
+                        step="0.01"
+                        placeholder="0"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <label>
+                Location
+            </label>
+
+            <input
+                type="text"
+                name="location"
+                placeholder="Where is this activity?"
+            >
+
+
+            <label>
+                Description
+            </label>
+
+            <textarea
+                name="description"
+                rows="4"
+                placeholder="Add notes about this activity..."
+            ></textarea>
+
+
+            <button
+                type="submit"
+                class="primary-button"
+            >
+                Add Activity
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- ACTIVITY LIST -->
+
+    <div style="margin-top:50px;">
+
+        <h2>
+            My Activities
+        </h2>
+
+
+        <div class="trip-grid">
+
+            {% for activity in activities %}
+
+            <div class="trip-card">
+
+                <div class="trip-card-image">
+                    🎯
+                </div>
+
+
+                <div class="trip-card-content">
+
+                    <span class="status">
+                        {{ activity["category"] or "Activity" }}
+                    </span>
+
+
+                    <h2>
+                        {{ activity["name"] }}
+                    </h2>
+
+
+                    <p>
+                        🧳
+                        {{ activity["trip_name"] }}
+                    </p>
+
+
+                    <p>
+                        📍
+                        {{ activity["location"] or "Location not set" }}
+                    </p>
+
+
+                    <p>
+                        📅
+                        {{ activity["activity_date"] or "Date not set" }}
+                    </p>
+
+
+                    <p>
+                        💰
+                        ₹{{ "%.2f"|format(
+                            activity["cost"] or 0
+                        ) }}
+                    </p>
+
+
+                    {% if activity["description"] %}
+
+                    <p>
+                        {{ activity["description"] }}
+                    </p>
+
+                    {% endif %}
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'activities.delete_activity',
+                            activity_id=activity['id']
+                        ) }}"
+                    >
+
+                        <button
+                            type="submit"
+                            class="danger-button"
+                        >
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <h2>
+                    No activities yet
+                </h2>
+
+                <p>
+                    Add your first activity above.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

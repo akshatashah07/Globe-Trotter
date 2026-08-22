@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}{{ city["name"] }} - GlobeTrotter{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <a
+        href="{{ url_for('cities.cities') }}"
+        class="secondary-button"
+    >
+        ← Back to Cities
+    </a>
+
+
+    <div class="city-detail-card">
+
+        <div class="city-detail-image">
+            🏙️
+        </div>
+
+
+        <div class="city-detail-content">
+
+            <p class="eyebrow">
+                DESTINATION
+            </p>
+
+
+            <h1>
+                {{ city["name"] }}
+            </h1>
+
+
+            <h2>
+                🌎 {{ city["country"] }}
+            </h2>
+
+
+            {% if city["description"] %}
+
+            <p class="subtitle">
+                {{ city["description"] }}
+            </p>
+
+            {% endif %}
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <span>
+                        ⭐
+                    </span>
+
+                    <h3>
+                        Popularity
+                    </h3>
+
+                    <h2>
+                        {{ city["popularity"] }}
+                    </h2>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        📍
+                    </span>
+
+                    <h3>
+                        Destination
+                    </h3>
+
+                    <h2>
+                        {{ city["name"] }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div style="margin-top:30px;">
+
+                <a
+                    href="{{ url_for('trips.create_trip') }}"
+                    class="primary-button"
+                >
+                    ✈️ Plan a Trip Here
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

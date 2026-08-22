@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+
+{% block title %}Calendar - GlobeTrotter{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <p class="eyebrow">
+                YOUR TRAVEL SCHEDULE
+            </p>
+
+            <h1>
+                Travel Calendar
+            </h1>
+
+            <p class="subtitle">
+                Keep track of your trips, activities and important travel dates.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADD EVENT -->
+
+    <div class="form-card">
+
+        <h2>
+            + Add Calendar Event
+        </h2>
+
+        <form
+            method="POST"
+            action="{{ url_for('shared.add_calendar_event') }}"
+        >
+
+            <label>
+                Event Title
+            </label>
+
+            <input
+                type="text"
+                name="title"
+                placeholder="e.g. Japan Adventure"
+                required
+            >
+
+
+            <label>
+                Date
+            </label>
+
+            <input
+                type="date"
+                name="event_date"
+                required
+            >
+
+
+            <label>
+                Description
+            </label>
+
+            <textarea
+                name="description"
+                rows="3"
+                placeholder="Add details about this event..."
+            ></textarea>
+
+
+            <button
+                type="submit"
+                class="primary-button"
+            >
+                Add Event
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- TRIPS -->
+
+    <div style="margin-top:50px;">
+
+        <h2>
+            ✈️ My Trips
+        </h2>
+
+
+        <div class="trip-grid">
+
+            {% for trip in trips %}
+
+            <div class="trip-card">
+
+                <div class="trip-card-image">
+                    🗓️
+                </div>
+
+
+                <div class="trip-card-content">
+
+                    <span class="status">
+                        {{ trip["status"]|capitalize }}
+                    </span>
+
+
+                    <h2>
+                        {{ trip["trip_name"] }}
+                    </h2>
+
+
+                    <p>
+                        📍 {{ trip["destination"] }}
+                    </p>
+
+
+                    <p>
+                        📅
+                        {{ trip["start_date"] }}
+                        →
+                        {{ trip["end_date"] }}
+                    </p>
+
+
+                    <a
+                        href="{{ url_for(
+                            'trips.view_itinerary',
+                            trip_id=trip['id']
+                        ) }}"
+                        class="secondary-button"
+                    >
+                        View Itinerary
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <h2>
+                    No trips planned
+                </h2>
+
+                <p>
+                    Your trips will appear here.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- CALENDAR EVENTS -->
+
+    <div style="margin-top:50px;">
+
+        <h2>
+            📅 Upcoming Events
+        </h2>
+
+
+        <div class="form-card">
+
+            {% for event in events %}
+
+            <div class="budget-row">
+
+                <div>
+
+                    <strong>
+                        {{ event["title"] }}
+                    </strong>
+
+                    <p>
+                        {{ event["description"] or "Travel event" }}
+                    </p>
+
+                </div>
+
+
+                <strong>
+                    📅 {{ event["event_date"] }}
+                </strong>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <h3>
+                    No calendar events
+                </h3>
+
+                <p>
+                    Add an event above to start using your travel calendar.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

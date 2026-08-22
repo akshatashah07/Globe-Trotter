@@ -1,0 +1,379 @@
+{% extends "base.html" %}
+
+{% block title %}Budget - GlobeTrotter{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <p class="eyebrow">
+                TRAVEL FINANCES
+            </p>
+
+            <h1>
+                My Budget
+            </h1>
+
+            <p class="subtitle">
+                Keep track of your planned budget and travel expenses.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <span>
+                💰
+            </span>
+
+            <h3>
+                Total Trip Budget
+            </h3>
+
+            <h2>
+                ₹{{ "%.2f"|format(total_budget or 0) }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>
+                📋
+            </span>
+
+            <h3>
+                Itinerary Budget
+            </h3>
+
+            <h2>
+                ₹{{ "%.2f"|format(total_section_budget or 0) }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>
+                🎯
+            </span>
+
+            <h3>
+                Activity Expenses
+            </h3>
+
+            <h2>
+                ₹{{ "%.2f"|format(total_activity_cost or 0) }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>
+                💵
+            </span>
+
+            <h3>
+                Remaining
+            </h3>
+
+            <h2>
+                ₹{{ "%.2f"|format(remaining or 0) }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- OVERVIEW -->
+
+    <div class="form-card" style="margin-top:40px;">
+
+        <h2>
+            Budget Overview
+        </h2>
+
+
+        <div class="budget-row">
+
+            <div>
+
+                <strong>
+                    Total Planned
+                </strong>
+
+                <p>
+                    Trip budgets + itinerary sections
+                </p>
+
+            </div>
+
+
+            <strong>
+                ₹{{ "%.2f"|format(total_planned or 0) }}
+            </strong>
+
+        </div>
+
+
+        <div class="budget-row">
+
+            <div>
+
+                <strong>
+                    Activity Expenses
+                </strong>
+
+                <p>
+                    Expenses recorded for activities
+                </p>
+
+            </div>
+
+
+            <strong>
+                ₹{{ "%.2f"|format(total_expenses or 0) }}
+            </strong>
+
+        </div>
+
+
+        <div class="budget-row">
+
+            <div>
+
+                <strong>
+                    Remaining
+                </strong>
+
+                <p>
+                    Planned amount minus recorded expenses
+                </p>
+
+            </div>
+
+
+            <strong>
+                ₹{{ "%.2f"|format(remaining or 0) }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- TRIP BUDGETS -->
+
+    <div style="margin-top:50px;">
+
+        <h2>
+            My Trip Budgets
+        </h2>
+
+
+        <div class="trip-grid">
+
+            {% for trip in trips %}
+
+            <div class="trip-card">
+
+                <div class="trip-card-image">
+                    💳
+                </div>
+
+
+                <div class="trip-card-content">
+
+                    <span class="status">
+                        {{ trip["status"]|capitalize }}
+                    </span>
+
+
+                    <h2>
+                        {{ trip["trip_name"] }}
+                    </h2>
+
+
+                    <p>
+                        📍 {{ trip["destination"] }}
+                    </p>
+
+
+                    <p>
+                        📅
+                        {{ trip["start_date"] }}
+                        →
+                        {{ trip["end_date"] }}
+                    </p>
+
+
+                    <p>
+                        <strong>
+                            Budget:
+                        </strong>
+
+                        ₹{{ "%.2f"|format(
+                            trip["budget"] or 0
+                        ) }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <h2>
+                    No trips yet
+                </h2>
+
+                <p>
+                    Create a trip to start managing your budget.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ACTIVITY EXPENSES -->
+
+    <div style="margin-top:50px;">
+
+        <h2>
+            Activity Expenses
+        </h2>
+
+
+        <div class="form-card">
+
+            {% for activity in activities %}
+
+            <div class="budget-row">
+
+                <div>
+
+                    <strong>
+                        {{ activity["name"] }}
+                    </strong>
+
+                    <p>
+                        {{ activity["trip_name"] }}
+                    </p>
+
+                </div>
+
+
+                <strong>
+                    ₹{{ "%.2f"|format(
+                        activity["cost"] or 0
+                    ) }}
+                </strong>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <h3>
+                    No activity expenses
+                </h3>
+
+                <p>
+                    Add activities with costs to see them here.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ITINERARY SECTION BUDGETS -->
+
+    <div style="margin-top:50px;">
+
+        <h2>
+            Itinerary Section Budgets
+        </h2>
+
+
+        <div class="form-card">
+
+            {% for section in sections %}
+
+            <div class="budget-row">
+
+                <div>
+
+                    <strong>
+                        {{ section["title"] }}
+                    </strong>
+
+                    <p>
+                        {{ section["trip_name"] }}
+                        —
+                        {{ section["section_type"] }}
+                    </p>
+
+                </div>
+
+
+                <strong>
+                    ₹{{ "%.2f"|format(
+                        section["budget"] or 0
+                    ) }}
+                </strong>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <h3>
+                    No itinerary budgets
+                </h3>
+
+                <p>
+                    Add sections to your itinerary to see their
+                    planned budgets here.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

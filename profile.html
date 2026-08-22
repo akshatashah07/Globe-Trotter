@@ -1,0 +1,325 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - GlobeTrotter{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <p class="eyebrow">
+                YOUR ACCOUNT
+            </p>
+
+            <h1>
+                My Profile
+            </h1>
+
+            <p class="subtitle">
+                Manage your personal information and view your travel history.
+            </p>
+
+        </div>
+
+        <a
+            href="{{ url_for('profile.edit_profile') }}"
+            class="primary-button"
+        >
+            ✏️ Edit Profile
+        </a>
+
+    </div>
+
+
+    <!-- PROFILE INFORMATION -->
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+            👤
+        </div>
+
+
+        <div class="profile-information">
+
+            <h2>
+                {{ user["first_name"] }}
+                {{ user["last_name"] }}
+            </h2>
+
+            <p>
+                @{{ user["username"] }}
+            </p>
+
+
+            <div class="profile-details">
+
+                <div>
+                    <strong>
+                        📧 Email
+                    </strong>
+
+                    <p>
+                        {{ user["email"] }}
+                    </p>
+                </div>
+
+
+                <div>
+                    <strong>
+                        📱 Phone
+                    </strong>
+
+                    <p>
+                        {{ user["phone"] or "Not provided" }}
+                    </p>
+                </div>
+
+
+                <div>
+                    <strong>
+                        🏙️ City
+                    </strong>
+
+                    <p>
+                        {{ user["city"] or "Not provided" }}
+                    </p>
+                </div>
+
+
+                <div>
+                    <strong>
+                        🌎 Country
+                    </strong>
+
+                    <p>
+                        {{ user["country"] or "Not provided" }}
+                    </p>
+                </div>
+
+            </div>
+
+
+            {% if user["additional_info"] %}
+
+            <div class="additional-info">
+
+                <strong>
+                    About Me
+                </strong>
+
+                <p>
+                    {{ user["additional_info"] }}
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- UPCOMING / PRE-PLANNED TRIPS -->
+
+    <div style="margin-top:50px;">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>
+                    ✈️ Pre-Planned Trips
+                </h2>
+
+                <p class="subtitle">
+                    Your upcoming travel plans.
+                </p>
+
+            </div>
+
+            <a
+                href="{{ url_for('trips.create_trip') }}"
+                class="secondary-button"
+            >
+                + Plan Trip
+            </a>
+
+        </div>
+
+
+        <div class="trip-grid">
+
+            {% for trip in upcoming_trips %}
+
+            <div class="trip-card">
+
+                <div class="trip-card-image">
+                    ✈️
+                </div>
+
+
+                <div class="trip-card-content">
+
+                    <span class="status">
+                        {{ trip["status"]|capitalize }}
+                    </span>
+
+
+                    <h2>
+                        {{ trip["trip_name"] }}
+                    </h2>
+
+
+                    <p>
+                        📍 {{ trip["destination"] }}
+                    </p>
+
+
+                    <p>
+                        📅
+                        {{ trip["start_date"] }}
+                        →
+                        {{ trip["end_date"] }}
+                    </p>
+
+
+                    <p>
+                        💰 ₹{{ "%.2f"|format(
+                            trip["budget"] or 0
+                        ) }}
+                    </p>
+
+
+                    <a
+                        href="{{ url_for(
+                            'trips.view_itinerary',
+                            trip_id=trip['id']
+                        ) }}"
+                        class="secondary-button"
+                    >
+                        View Itinerary
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <h3>
+                    No planned trips
+                </h3>
+
+                <p>
+                    Start planning your next adventure.
+                </p>
+
+                <a
+                    href="{{ url_for('trips.create_trip') }}"
+                    class="primary-button"
+                >
+                    Create New Trip
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- PREVIOUS TRIPS -->
+
+    <div style="margin-top:60px;">
+
+        <h2>
+            📸 Previous Trips
+        </h2>
+
+        <p class="subtitle">
+            Your completed journeys and travel memories.
+        </p>
+
+
+        <div class="trip-grid">
+
+            {% for trip in previous_trips %}
+
+            <div class="trip-card">
+
+                <div class="trip-card-image">
+                    🌍
+                </div>
+
+
+                <div class="trip-card-content">
+
+                    <span class="status">
+                        Completed
+                    </span>
+
+
+                    <h2>
+                        {{ trip["trip_name"] }}
+                    </h2>
+
+
+                    <p>
+                        📍 {{ trip["destination"] }}
+                    </p>
+
+
+                    <p>
+                        📅
+                        {{ trip["start_date"] }}
+                        →
+                        {{ trip["end_date"] }}
+                    </p>
+
+
+                    <a
+                        href="{{ url_for(
+                            'trips.view_itinerary',
+                            trip_id=trip['id']
+                        ) }}"
+                        class="secondary-button"
+                    >
+                        View Trip
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <h3>
+                    No previous trips
+                </h3>
+
+                <p>
+                    Your completed trips will appear here.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

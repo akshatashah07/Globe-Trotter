@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Plan a New Trip - GlobeTrotter{% endblock %}
+
+{% block content %}
+
+<section class="page-section narrow">
+
+    <p class="eyebrow">
+        PLAN YOUR JOURNEY
+    </p>
+
+    <h1>
+        Create a New Trip
+    </h1>
+
+    <p class="subtitle">
+        Start building your next unforgettable adventure.
+    </p>
+
+
+    <div class="form-card">
+
+        <form
+            method="POST"
+            action="{{ url_for('trips.create_trip') }}"
+        >
+
+
+            <label>
+                Trip Name
+            </label>
+
+            <input
+                type="text"
+                name="trip_name"
+                placeholder="e.g. Paris Getaway"
+                required
+            >
+
+
+            <label>
+                Destination
+            </label>
+
+            <input
+                type="text"
+                name="destination"
+                placeholder="e.g. Paris, France"
+                required
+            >
+
+
+            <div class="two-columns">
+
+                <div>
+
+                    <label>
+                        Start Date
+                    </label>
+
+                    <input
+                        type="date"
+                        name="start_date"
+                        required
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        End Date
+                    </label>
+
+                    <input
+                        type="date"
+                        name="end_date"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <label>
+                Trip Budget
+            </label>
+
+            <input
+                type="number"
+                name="budget"
+                min="0"
+                step="0.01"
+                placeholder="Enter your estimated budget"
+            >
+
+
+            <div
+                style="
+                    background:#eff6ff;
+                    padding:18px;
+                    border-radius:10px;
+                    margin-top:20px;
+                "
+            >
+
+                <strong>
+                    💡 Planning Tip
+                </strong>
+
+                <p>
+                    After creating your trip, you can add
+                    travel, hotel, sightseeing, food and other
+                    itinerary sections.
+                </p>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="primary-button"
+            >
+                Create Trip & Continue →
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

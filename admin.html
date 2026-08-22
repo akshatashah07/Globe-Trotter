@@ -1,0 +1,549 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - GlobeTrotter{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <!-- HEADER -->
+
+    <div class="section-heading">
+
+        <div>
+
+            <p class="eyebrow">
+                ADMIN PANEL
+            </p>
+
+            <h1>
+                Dashboard
+            </h1>
+
+            <p class="subtitle">
+                Manage users, trips and view travel trends.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN STATISTICS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <span>
+                👥
+            </span>
+
+            <h3>
+                Total Users
+            </h3>
+
+            <h2>
+                {{ total_users }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>
+                ✈️
+            </span>
+
+            <h3>
+                Total Trips
+            </h3>
+
+            <h2>
+                {{ total_trips }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>
+                🎯
+            </span>
+
+            <h3>
+                Activities
+            </h3>
+
+            <h2>
+                {{ total_activities }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>
+                💬
+            </span>
+
+            <h3>
+                Community Posts
+            </h3>
+
+            <h2>
+                {{ total_posts }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- POPULAR CITIES -->
+
+    <div style="margin-top:50px;">
+
+        <h2>
+            🌍 Popular Cities
+        </h2>
+
+        <p class="subtitle">
+            Destinations users are visiting most frequently.
+        </p>
+
+
+        <div class="form-card">
+
+            {% for city in popular_cities %}
+
+            <div class="budget-row">
+
+                <div>
+
+                    <strong>
+                        {{ city["destination"] }}
+                    </strong>
+
+                    <p>
+                        Popular travel destination
+                    </p>
+
+                </div>
+
+
+                <strong>
+                    {{ city["trip_count"] }}
+                    trips
+                </strong>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <h3>
+                    No city data yet
+                </h3>
+
+                <p>
+                    Popular cities will appear as users create trips.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- POPULAR ACTIVITIES -->
+
+    <div style="margin-top:50px;">
+
+        <h2>
+            🎯 Popular Activities
+        </h2>
+
+        <p class="subtitle">
+            Activities users are adding to their itineraries.
+        </p>
+
+
+        <div class="form-card">
+
+            {% for activity in popular_activities %}
+
+            <div class="budget-row">
+
+                <div>
+
+                    <strong>
+                        {{ activity["name"] }}
+                    </strong>
+
+                    <p>
+                        Popular activity
+                    </p>
+
+                </div>
+
+
+                <strong>
+                    {{ activity["activity_count"] }}
+                    times
+                </strong>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <h3>
+                    No activity data yet
+                </h3>
+
+                <p>
+                    Popular activities will appear as users add them.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- USER MANAGEMENT -->
+
+    <div style="margin-top:50px;">
+
+        <h2>
+            👥 Manage Users
+        </h2>
+
+        <p class="subtitle">
+            View registered users and their information.
+        </p>
+
+
+        <div class="table-card">
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Username
+                            </th>
+
+                            <th>
+                                Name
+                            </th>
+
+                            <th>
+                                Email
+                            </th>
+
+                            <th>
+                                Location
+                            </th>
+
+                            <th>
+                                Joined
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for user in users %}
+
+                        <tr>
+
+                            <td>
+                                {{ user["id"] }}
+                            </td>
+
+                            <td>
+                                {{ user["username"] }}
+                            </td>
+
+                            <td>
+                                {{ user["first_name"] }}
+                                {{ user["last_name"] }}
+                            </td>
+
+                            <td>
+                                {{ user["email"] }}
+                            </td>
+
+                            <td>
+                                {{ user["city"] or "-" }},
+                                {{ user["country"] or "-" }}
+                            </td>
+
+                            <td>
+                                {{ user["created_at"] or "-" }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td
+                                colspan="6"
+                                style="text-align:center;"
+                            >
+                                No users found.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ALL TRIPS -->
+
+    <div style="margin-top:50px;">
+
+        <h2>
+            ✈️ All User Trips
+        </h2>
+
+        <p class="subtitle">
+            View trips created by users.
+        </p>
+
+
+        <div class="table-card">
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Trip
+                            </th>
+
+                            <th>
+                                User
+                            </th>
+
+                            <th>
+                                Destination
+                            </th>
+
+                            <th>
+                                Dates
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Budget
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for trip in all_trips %}
+
+                        <tr>
+
+                            <td>
+                                {{ trip["trip_name"] }}
+                            </td>
+
+                            <td>
+                                {{ trip["first_name"] }}
+                                {{ trip["last_name"] }}
+                            </td>
+
+                            <td>
+                                {{ trip["destination"] }}
+                            </td>
+
+                            <td>
+                                {{ trip["start_date"] }}
+                                →
+                                {{ trip["end_date"] }}
+                            </td>
+
+                            <td>
+                                {{ trip["status"]|capitalize }}
+                            </td>
+
+                            <td>
+                                ₹{{ "%.2f"|format(
+                                    trip["budget"] or 0
+                                ) }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td
+                                colspan="6"
+                                style="text-align:center;"
+                            >
+                                No trips found.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ANALYTICS -->
+
+    <div style="margin-top:50px;">
+
+        <h2>
+            📊 User Trends & Analytics
+        </h2>
+
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <span>
+                    👤
+                </span>
+
+                <h3>
+                    Registered Users
+                </h3>
+
+                <h2>
+                    {{ total_users }}
+                </h2>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>
+                    🧳
+                </span>
+
+                <h3>
+                    Trips Created
+                </h3>
+
+                <h2>
+                    {{ total_trips }}
+                </h2>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>
+                    📈
+                </span>
+
+                <h3>
+                    Average Trips/User
+                </h3>
+
+                <h2>
+
+                    {% if total_users > 0 %}
+
+                    {{ "%.1f"|format(
+                        total_trips / total_users
+                    ) }}
+
+                    {% else %}
+
+                    0
+
+                    {% endif %}
+
+                </h2>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>
+                    🌎
+                </span>
+
+                <h3>
+                    Popular Destinations
+                </h3>
+
+                <h2>
+                    {{ popular_cities|length }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

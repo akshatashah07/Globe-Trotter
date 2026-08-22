@@ -1,0 +1,458 @@
+{% extends "base.html" %}
+
+{% block title %}
+Itinerary - GlobeTrotter
+{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <!-- HEADER -->
+
+    <div class="section-heading">
+
+        <div>
+
+            <p class="eyebrow">
+                YOUR TRAVEL PLAN
+            </p>
+
+            <h1>
+                {{ trip["trip_name"] }}
+            </h1>
+
+            <p class="subtitle">
+                📍 {{ trip["destination"] }}
+            </p>
+
+            <p>
+                📅
+                {{ trip["start_date"] }}
+                →
+                {{ trip["end_date"] }}
+            </p>
+
+        </div>
+
+        <a
+            href="{{ url_for('trips.trips') }}"
+            class="secondary-button"
+        >
+            ← My Trips
+        </a>
+
+    </div>
+
+
+    <!-- TRIP SUMMARY -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <span>
+                📍
+            </span>
+
+            <h3>
+                Destination
+            </h3>
+
+            <h2>
+                {{ trip["destination"] }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>
+                📅
+            </span>
+
+            <h3>
+                Start Date
+            </h3>
+
+            <h2>
+                {{ trip["start_date"] }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>
+                🗓️
+            </span>
+
+            <h3>
+                End Date
+            </h3>
+
+            <h2>
+                {{ trip["end_date"] }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>
+                💰
+            </span>
+
+            <h3>
+                Trip Budget
+            </h3>
+
+            <h2>
+                ₹{{ "%.2f"|format(
+                    trip["budget"] or 0
+                ) }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADD ITINERARY SECTION -->
+
+    <div
+        class="form-card"
+        style="margin-top:40px;"
+    >
+
+        <h2>
+            + Add Section
+        </h2>
+
+        <p class="subtitle">
+            Add a hotel, travel, activity or any other part
+            of your trip.
+        </p>
+
+
+        <form
+            method="POST"
+            action="{{ url_for(
+                'trips.add_section',
+                trip_id=trip['id']
+            ) }}"
+        >
+
+            <label>
+                Section Title
+            </label>
+
+            <input
+                type="text"
+                name="title"
+                placeholder="e.g. Hotel in Paris"
+                required
+            >
+
+
+            <label>
+                Section Type
+            </label>
+
+            <select name="section_type">
+
+                <option value="Travel">
+                    ✈️ Travel
+                </option>
+
+                <option value="Hotel">
+                    🏨 Hotel
+                </option>
+
+                <option value="Activity">
+                    🎯 Activity
+                </option>
+
+                <option value="Food">
+                    🍴 Food
+                </option>
+
+                <option value="Other">
+                    📌 Other
+                </option>
+
+            </select>
+
+
+            <div class="two-columns">
+
+                <div>
+
+                    <label>
+                        Start Date
+                    </label>
+
+                    <input
+                        type="date"
+                        name="start_date"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        End Date
+                    </label>
+
+                    <input
+                        type="date"
+                        name="end_date"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <label>
+                Budget
+            </label>
+
+            <input
+                type="number"
+                name="budget"
+                min="0"
+                step="0.01"
+                placeholder="0"
+            >
+
+
+            <label>
+                Details
+            </label>
+
+            <textarea
+                name="details"
+                rows="4"
+                placeholder="Add information about this section..."
+            ></textarea>
+
+
+            <button
+                type="submit"
+                class="primary-button"
+            >
+                Add Section
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- ITINERARY SECTIONS -->
+
+    <div style="margin-top:50px;">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>
+                    🗺️ Build Your Itinerary
+                </h2>
+
+                <p class="subtitle">
+                    Organize every part of your journey.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="itinerary-list">
+
+            {% for section in sections %}
+
+            <div class="itinerary-section">
+
+                <div class="itinerary-number">
+                    {{ loop.index }}
+                </div>
+
+
+                <div class="itinerary-content">
+
+                    <div class="itinerary-header">
+
+                        <div>
+
+                            <span class="status">
+                                {{ section["section_type"] }}
+                            </span>
+
+                            <h2>
+                                {{ section["title"] }}
+                            </h2>
+
+                        </div>
+
+
+                        <strong>
+                            ₹{{ "%.2f"|format(
+                                section["budget"] or 0
+                            ) }}
+                        </strong>
+
+                    </div>
+
+
+                    <p>
+                        📅
+                        {{ section["start_date"] or "Date not set" }}
+
+                        {% if section["end_date"] %}
+
+                        →
+                        {{ section["end_date"] }}
+
+                        {% endif %}
+
+                    </p>
+
+
+                    {% if section["details"] %}
+
+                    <p>
+                        {{ section["details"] }}
+                    </p>
+
+                    {% endif %}
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'trips.delete_section',
+                            section_id=section['id']
+                        ) }}"
+                    >
+
+                        <button
+                            type="submit"
+                            class="danger-button"
+                        >
+                            Delete Section
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <h2>
+                    Your itinerary is empty
+                </h2>
+
+                <p>
+                    Add your first section above.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ACTIVITIES -->
+
+    <div style="margin-top:60px;">
+
+        <h2>
+            🎯 Activities
+        </h2>
+
+
+        <div class="trip-grid">
+
+            {% for activity in activities %}
+
+            <div class="trip-card">
+
+                <div class="trip-card-image">
+                    🎯
+                </div>
+
+
+                <div class="trip-card-content">
+
+                    <span class="status">
+                        {{ activity["category"] or "Activity" }}
+                    </span>
+
+
+                    <h2>
+                        {{ activity["name"] }}
+                    </h2>
+
+
+                    <p>
+                        📅
+                        {{ activity["activity_date"] or "Date not set" }}
+                    </p>
+
+
+                    <p>
+                        📍
+                        {{ activity["location"] or "Location not set" }}
+                    </p>
+
+
+                    <p>
+                        💰
+                        ₹{{ "%.2f"|format(
+                            activity["cost"] or 0
+                        ) }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <h3>
+                    No activities added
+                </h3>
+
+                <p>
+                    Add activities to make your itinerary more detailed.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

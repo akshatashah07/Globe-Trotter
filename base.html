@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+        GlobeTrotter
+        {% endblock %}
+    </title>
+
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Main CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ============================= -->
+    <!-- NAVIGATION BAR -->
+    <!-- ============================= -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+
+            <!-- LOGO -->
+
+            <a
+                href="{{ url_for('home') }}"
+                class="logo"
+            >
+
+                🌍
+                <span>
+                    GlobeTrotter
+                </span>
+
+            </a>
+
+
+            <!-- MOBILE MENU BUTTON -->
+
+            <button
+                class="mobile-menu-button"
+                id="mobileMenuButton"
+                type="button"
+            >
+                ☰
+            </button>
+
+
+            <!-- NAVIGATION -->
+
+            <nav
+                class="nav-links"
+                id="navLinks"
+            >
+
+                {% if session.get("user_id") %}
+
+                <a
+                    href="{{ url_for('home') }}"
+                >
+                    Home
+                </a>
+
+
+                <a
+                    href="{{ url_for('trips.trips') }}"
+                >
+                    My Trips
+                </a>
+
+
+                <a
+                    href="{{ url_for('trips.create_trip') }}"
+                >
+                    Plan Trip
+                </a>
+
+
+                <a
+                    href="{{ url_for('activities.activities') }}"
+                >
+                    Activities
+                </a>
+
+
+                <a
+                    href="{{ url_for('budget.budget') }}"
+                >
+                    Budget
+                </a>
+
+
+                <a
+                    href="{{ url_for('cities.cities') }}"
+                >
+                    Cities
+                </a>
+
+
+                <a
+                    href="{{ url_for('shared.community') }}"
+                >
+                    Community
+                </a>
+
+
+                <a
+                    href="{{ url_for('shared.calendar') }}"
+                >
+                    Calendar
+                </a>
+
+
+                <a
+                    href="{{ url_for('profile.profile') }}"
+                >
+                    Profile
+                </a>
+
+
+                {% if session.get("is_admin") %}
+
+                <a
+                    href="{{ url_for('shared.admin') }}"
+                >
+                    Admin
+                </a>
+
+                {% endif %}
+
+
+                <a
+                    href="{{ url_for('auth.logout') }}"
+                    class="nav-logout"
+                >
+                    Logout
+                </a>
+
+
+                {% else %}
+
+
+                <a
+                    href="{{ url_for('auth.login') }}"
+                >
+                    Login
+                </a>
+
+
+                <a
+                    href="{{ url_for('auth.register') }}"
+                    class="nav-register"
+                >
+                    Register
+                </a>
+
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- ============================= -->
+    <!-- FLASH MESSAGES -->
+    <!-- ============================= -->
+
+    <main>
+
+        {% with messages = get_flashed_messages(
+            with_categories=true
+        ) %}
+
+            {% if messages %}
+
+                <div class="flash-container">
+
+                    {% for category, message in messages %}
+
+                    <div
+                        class="flash-message
+                        {% if category == 'error' %}
+                        flash-error
+                        {% else %}
+                        flash-success
+                        {% endif %}"
+                    >
+
+                        <span>
+                            {% if category == "error" %}
+                            ⚠️
+                            {% else %}
+                            ✅
+                            {% endif %}
+                        </span>
+
+                        <span>
+                            {{ message }}
+                        </span>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- ============================= -->
+        <!-- PAGE CONTENT -->
+        <!-- ============================= -->
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+
+    <!-- ============================= -->
+    <!-- FOOTER -->
+    <!-- ============================= -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div>
+
+                <h2>
+                    🌍 GlobeTrotter
+                </h2>
+
+                <p>
+                    Plan your trips. Build your itinerary.
+                    Explore the world.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <a
+                    href="{{ url_for('home') }}"
+                >
+                    Home
+                </a>
+
+                {% if session.get("user_id") %}
+
+                <a
+                    href="{{ url_for('trips.trips') }}"
+                >
+                    My Trips
+                </a>
+
+                <a
+                    href="{{ url_for('cities.cities') }}"
+                >
+                    Explore Cities
+                </a>
+
+                <a
+                    href="{{ url_for('shared.community') }}"
+                >
+                    Community
+                </a>
+
+                {% endif %}
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    GlobeTrotter
+                </h3>
+
+                <p>
+                    Your personal travel planning assistant.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 GlobeTrotter. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ============================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ============================= -->
+
+    <script
+        src="{{ url_for('static', filename='js/script.js') }}"
+    ></script>
+
+</body>
+
+</html>

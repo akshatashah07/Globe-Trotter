@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile - GlobeTrotter{% endblock %}
+
+{% block content %}
+
+<section class="page-section narrow">
+
+    <div class="section-heading">
+
+        <div>
+
+            <p class="eyebrow">
+                YOUR ACCOUNT
+            </p>
+
+            <h1>
+                Edit Profile
+            </h1>
+
+            <p class="subtitle">
+                Update your personal information.
+            </p>
+
+        </div>
+
+        <a
+            href="{{ url_for('profile.profile') }}"
+            class="secondary-button"
+        >
+            ← Back to Profile
+        </a>
+
+    </div>
+
+
+    <div class="form-card">
+
+        <form
+            method="POST"
+            action="{{ url_for('profile.edit_profile') }}"
+        >
+
+            <div class="two-columns">
+
+                <div>
+
+                    <label>
+                        First Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="first_name"
+                        value="{{ user['first_name'] }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        Last Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="last_name"
+                        value="{{ user['last_name'] }}"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <label>
+                Username
+            </label>
+
+            <input
+                type="text"
+                value="{{ user['username'] }}"
+                disabled
+            >
+
+            <small>
+                Username cannot be changed.
+            </small>
+
+
+            <label>
+                Email Address
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                value="{{ user['email'] }}"
+                required
+            >
+
+
+            <label>
+                Phone Number
+            </label>
+
+            <input
+                type="text"
+                name="phone"
+                value="{{ user['phone'] or '' }}"
+            >
+
+
+            <div class="two-columns">
+
+                <div>
+
+                    <label>
+                        City
+                    </label>
+
+                    <input
+                        type="text"
+                        name="city"
+                        value="{{ user['city'] or '' }}"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        Country
+                    </label>
+
+                    <input
+                        type="text"
+                        name="country"
+                        value="{{ user['country'] or '' }}"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <label>
+                Additional Information
+            </label>
+
+            <textarea
+                name="additional_info"
+                rows="5"
+                placeholder="Tell us more about yourself..."
+            >{{ user['additional_info'] or '' }}</textarea>
+
+
+            <button
+                type="submit"
+                class="primary-button"
+            >
+                Save Changes
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
